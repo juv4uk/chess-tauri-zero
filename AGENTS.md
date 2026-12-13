@@ -1,8 +1,10 @@
 # ЛІЦЕНЗІЯ ТА ПОХОДЖЕННЯ — ОБОВ'ЯЗКОВО ДЛЯ АГЕНТІВ
 
+Кожен матеріал класифікуй як OWNER_ORIGINAL / THIRD_PARTY / MIXED / NOT_VERIFIED. Власник репозиторію, акаунт, fork/import, commit або розміщення файла не доводять авторства чи права на перелiцензування.
+
 Наш підтверджений оригінальний авторський внесок — під ВОЛЬНІСТЮ; чужі твори, upstream-код, форки, vendor, субмодулі, бібліотеки, дані, книги, моделі, ваги та медіа залишаються під власними ліцензіями й notices. Кореневий LICENSE не перелицензовує автоматично всі файли.
 
-**Єдина міжрепозиторна політика та повні правила застосування:** [VOLNOST-AND-AUTHORSHIP.md](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md).
+**Єдина міжрепозиторна політика та повні правила застосування:** [Політика ліцензування ВОЛЬНОСТІ](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md).
 
 Обов'язково читай [VOLNOST-AND-AUTHORSHIP.md](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md) та [реєстр provenance](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/REPOSITORIES-LICENSE-AUDIT.md).
 
