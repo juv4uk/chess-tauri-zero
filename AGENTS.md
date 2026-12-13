@@ -26,7 +26,7 @@
 - Не домислюй окремі дозволи чи умови щодо комерційного використання, субліцензування, патентів, торговельних марок, атрибуції, copyleft/share-alike, гарантій, відповідальності, termination або сумісності. Не називай ВОЛЬНІСТЬ MIT/GPL/Apache, public domain, OSI-approved чи стандартним SPDX ID. `LicenseRef-Volnist` — лише custom SPDX LicenseRef, якщо він визначений у проєкті.
 - Перед перенесенням перевір автора, origin, точний upstream commit/версію, LICENSE/NOTICE і scope. Git history та чужі notices не переписувати.
 
-Повне пояснення чинного тексту, переваг, меж і процедури: [VOLNOST-POLICY.md](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOST-AND-AUTHORSHIP.md).
+Повне пояснення чинного тексту, переваг, меж і процедури: [VOLNOST-AND-AUTHORSHIP.md](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOST-AND-AUTHORSHIP.md).
 
 **Коротке правило:** НАШЕ ПІДТВЕРДЖЕНЕ АВТОРСЬКЕ — ВОЛЬНІСТЬ. ЧУЖЕ — ЙОГО ЛІЦЕНЗІЯ. ЗМІШАНЕ — РОЗДІЛИТИ. НЕВІДОМЕ — BLOCK / ASK-OWNER.
 
