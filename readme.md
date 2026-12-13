@@ -1,3 +1,22 @@
+<!-- vyshnia-logo -->
+<div align="center"><pre>
+           ,-.
+          /  ,'
+         /  /
+     .--'.-'
+    /  .  \
+   |  ' .  |
+    \     /
+     `---'
+ .-~~~~~~~~~~~~~~~~~-.
+( ~  ~  ~  ~  ~  ~  ~ )
+ `-.__.-~~-.__.-~~-.__.-'
+  | *  .  *  .  *  .  * |
+  |=====================|
+  | .  *  .  *  .  *  . |
+  |_____________________|
+</pre></div>
+
 [![Binder](https://mybinder.org/badge.svg)](https://mybinder.org/v2/gh/kmader/chess-alpha-zero/master?urlpath=lab)
 [![Demo Notebook](https://img.shields.io/badge/launch-demo_notebook-red.svg)](https://mybinder.org/v2/gh/kmader/chess-alpha-zero/master?filepath=notebooks%2Fdemo.ipynb)
 
