@@ -2,9 +2,9 @@
 
 Наш підтверджений оригінальний авторський внесок — під ВОЛЬНІСТЮ; чужі твори, upstream-код, форки, vendor, субмодулі, бібліотеки, дані, книги, моделі, ваги та медіа залишаються під власними ліцензіями й notices. Кореневий LICENSE не перелицензовує автоматично всі файли.
 
-**Єдина міжрепозиторна політика та повні правила застосування:** [VOLNOST-AND-AUTHORSHIP.md](https://github.com/juv4uk/pravda/blob/master/VOLNOST-POLICY.md).
+**Єдина міжрепозиторна політика та повні правила застосування:** [VOLNOST-AND-AUTHORSHIP.md](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOST-AND-AUTHORSHIP.md).
 
-Обов'язково читай [міжрепозиторну політику ВОЛЬНОСТІ](https://github.com/juv4uk/pravda/blob/master/VOLNOST-POLICY.md) та [реєстр provenance](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/REPOSITORIES-LICENSE-AUDIT.md).
+Обов'язково читай [міжрепозиторну політику ВОЛЬНОСТІ](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOST-AND-AUTHORSHIP.md) та [реєстр provenance](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/REPOSITORIES-LICENSE-AUDIT.md).
 
 **Переваги ВОЛЬНОСТІ:** свобода користування, вивчення, зміни й творення нового; взаємність волі; симетрія автора й користувача; відмова від влади над наступником; орієнтир на більші можливості й меншу залежність; коротке людське формулювання. Це пояснення задуму, а не нові юридичні умови чи гарантії.
 
@@ -26,7 +26,7 @@
 - Не домислюй окремі дозволи чи умови щодо комерційного використання, субліцензування, патентів, торговельних марок, атрибуції, copyleft/share-alike, гарантій, відповідальності, termination або сумісності. Не називай ВОЛЬНІСТЬ MIT/GPL/Apache, public domain, OSI-approved чи стандартним SPDX ID. `LicenseRef-Volnist` — лише custom SPDX LicenseRef, якщо він визначений у проєкті.
 - Перед перенесенням перевір автора, origin, точний upstream commit/версію, LICENSE/NOTICE і scope. Git history та чужі notices не переписувати.
 
-Повне пояснення чинного тексту, переваг, меж і процедури: [VOLNOST-POLICY.md](https://github.com/juv4uk/pravda/blob/master/VOLNOST-POLICY.md).
+Повне пояснення чинного тексту, переваг, меж і процедури: [VOLNOST-POLICY.md](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOST-AND-AUTHORSHIP.md).
 
 **Коротке правило:** НАШЕ ПІДТВЕРДЖЕНЕ АВТОРСЬКЕ — ВОЛЬНІСТЬ. ЧУЖЕ — ЙОГО ЛІЦЕНЗІЯ. ЗМІШАНЕ — РОЗДІЛИТИ. НЕВІДОМЕ — BLOCK / ASK-OWNER.
 
