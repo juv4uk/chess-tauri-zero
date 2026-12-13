@@ -86,4 +86,4 @@
 
 **Коротке правило:** наша підтверджена оригінальна робота — ВОЛЬНІСТЬ; стороння робота — під її власною ліцензією; змішане походження — з точними межами; невідоме — BLOCK / ASK-OWNER.
 
-Повна нормативна політика з реєстром і докладним порядком: [VOLNOST-POLICY.md](https://github.com/juv4uk/pravda/blob/master/VOLNOST-POLICY.md).
+Повна нормативна політика з реєстром і докладним порядком: [VOLNOST-POLICY.md](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md).
