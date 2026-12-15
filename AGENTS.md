@@ -10,9 +10,9 @@
 
 **Переваги ВОЛЬНОСТІ:** свобода користування, вивчення, зміни й творення нового; взаємність волі; симетрія автора й користувача; відмова від влади над наступником; орієнтир на більші можливості й меншу залежність; коротке людське формулювання. Це пояснення задуму, а не нові юридичні умови чи гарантії.
 
-**Не домислювати:** ВОЛЬНІСТЬ не можна називати MIT/GPL/Apache-compatible, copyleft, permissive, public domain, OSI-approved чи SPDX-listed. `LicenseRef-Volnist` — локальний SPDX LicenseRef поза SPDX License List, не стандартний ID і не сертифікація. Не вигадувати патентні права, гарантії, відповідальність, termination, sublicensing, source disclosure, share-alike або галузеві заборони. VEPL/HFL та інші нератифіковані чернетки не є чинною нормою.
+**Не домислювати:** ВОЛЬНІСТЬ не можна називати MIT/GPL/Apache-compatible, copyleft, permissive, public domain, OSI-approved чи SPDX-listed. `LicenseRef-VOLNOSTI` — локальний SPDX LicenseRef поза SPDX License List, не стандартний ID і не сертифікація. Не вигадувати патентні права, гарантії, відповідальність, termination, sublicensing, source disclosure, share-alike або галузеві заборони. VEPL/HFL та інші нератифіковані чернетки не є чинною нормою.
 
-Не змінюй LICENSE/VOLNOST.md без прямого рішення власника. Перевіряй точний origin/commit, автора, права, notices і scope; зовнішні внески потребують явної ліцензійної заяви й підтвердженого права автора її надати. Для AI/service-generated результату перевіряй умови сервісу та походження входів. Невідоме = `NOT_VERIFIED / BLOCKED / ASK-OWNER`. Чужі LICENSE/NOTICE не видаляти, Git history не переписувати.
+Не змінюй LICENSE/VOLNOSTI.md без прямого рішення власника. Перевіряй точний origin/commit, автора, права, notices і scope; зовнішні внески потребують явної ліцензійної заяви й підтвердженого права автора її надати. Для AI/service-generated результату перевіряй умови сервісу та походження входів. Невідоме = `NOT_VERIFIED / BLOCKED / ASK-OWNER`. Чужі LICENSE/NOTICE не видаляти, Git history не переписувати.
 
 ЦЕ ЗМІШАНИЙ FORK: успадкований код/дані зберігають upstream LICENSE.txt. ВОЛЬНІСТЬ стосується лише юридично віддільних оригінальних авторських внесків, provenance яких підтверджено. Не пиши «весь репозиторій під ВОЛЬНІСТЮ».
 
