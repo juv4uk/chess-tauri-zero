@@ -51,9 +51,9 @@
 
 ## 5. SPDX та визнання
 
-`LicenseRef-Volnist` — власний SPDX LicenseRef для посилання на текст, якого немає у стандартному SPDX License List. Це не стандартний SPDX short identifier, не сертифікація SPDX і не схвалення OSI. Не називай ВОЛЬНІСТЬ OSI-approved, FSF-approved, GPL/MIT/Apache-compatible або еквівалентом іншої ліцензії без належного офіційного підтвердження.
+`LicenseRef-VOLNOSTI` — власний SPDX LicenseRef для посилання на текст, якого немає у стандартному SPDX License List. Це не стандартний SPDX short identifier, не сертифікація SPDX і не схвалення OSI. Не називай ВОЛЬНІСТЬ OSI-approved, FSF-approved, GPL/MIT/Apache-compatible або еквівалентом іншої ліцензії без належного офіційного підтвердження.
 
-Став `SPDX-License-Identifier: LicenseRef-Volnist` лише у підтвердженому авторському файлі й лише там, де це визначено політикою конкретного проєкту. Для сторонніх файлів зберігай їхні власні SPDX, copyright, LICENSE і NOTICE.
+Став `SPDX-License-Identifier: LicenseRef-VOLNOSTI` лише у підтвердженому авторському файлі й лише там, де це визначено політикою конкретного проєкту. Для сторонніх файлів зберігай їхні власні SPDX, copyright, LICENSE і NOTICE.
 
 ## 6. Межі авторського й стороннього
 
