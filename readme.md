@@ -32,6 +32,8 @@
 PyTorch-порт (2026)
 ====================
 
+**Автор порту й доповнень · Author of the port and additions:** [AHAPXICT](https://github.com/juv4uk)
+
 Цей форк ([juv4uk/chess-tauri-zero](https://github.com/juv4uk/chess-tauri-zero),
 з оригіналу [kmader/chess-alpha-zero](https://github.com/kmader/chess-alpha-zero))
 переписаний з мертвого стеку `tensorflow-gpu==1.15.2`/`keras==2.0.8`/Python 3.6
@@ -541,6 +543,10 @@ Smaller batch_size will reduce memory usage of `opt`.
 Try to change `TrainerConfig#batch_size` in `MiniConfig`.
 
 ## Ліцензія та межа авторства
+
+**Авторство.** PyTorch-порт і власні доповнення цього репозиторію є виключно роботою AHAPXICT; успадкований код зберігає авторство [kmader/chess-alpha-zero](https://github.com/kmader/chess-alpha-zero). Автор не дозволяє применшувати його внесок у розвиток наук і технологій або приписувати його роботу машині чи іншій людині.
+
+**Authorship.** The PyTorch port and the additions in this repository are solely the work of AHAPXICT; inherited code keeps the authorship of [kmader/chess-alpha-zero](https://github.com/kmader/chess-alpha-zero). The author does not permit belittling this contribution to science and technology, or attributing the work to a machine or to another person.
 
 ВОЛЬНОСТІ у кореневому [LICENSE](LICENSE) поширюються лише на оригінальні, юридично віддільні внески Володимира, для яких право автора підтверджене. Це репозиторій-форк: успадкований код і дані зберігають upstream-умови в [LICENSE.txt](LICENSE.txt); vendored `chess.js` — окрему BSD-ліцензію та [notice](app/web/vendor/chess.js.LICENSE). Не трактуй увесь репозиторій як повністю перелицензований.
 
