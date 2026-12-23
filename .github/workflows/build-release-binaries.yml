@@ -188,8 +188,10 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # CI builds and publishes artifacts on the owner's behalf; it is
+          # not an author or co-author. Keep Git attribution on the owner.
+          git config user.name "juv4uk"
+          git config user.email "85576956+juv4uk@users.noreply.github.com"
           # master can have moved since this job's own checkout (build-linux
           # + build-windows take several minutes) -- real failure seen on the
           # first run: "non-fast-forward" push rejection because a human
