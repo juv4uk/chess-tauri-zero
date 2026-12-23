@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: LicenseRef-VOLNOSTI
+name: Authorship integrity
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  authorship-integrity:
+    name: reject machine authorship attribution
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out pushed or proposed commits
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Validate new commit authorship
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
+          PUSH_BEFORE: ${{ github.event.before || '' }}
+          PUSH_AFTER: ${{ github.event.after || '' }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            range="$PR_BASE_SHA..$PR_HEAD_SHA"
+          elif [[ "$PUSH_BEFORE" =~ ^0+$ ]]; then
+            if base="$(git merge-base "origin/$DEFAULT_BRANCH" "$PUSH_AFTER")"; then
+              range="$base..$PUSH_AFTER"
+            else
+              range="$PUSH_AFTER"
+            fi
+          else
+            range="$PUSH_BEFORE..$PUSH_AFTER"
+          fi
+          mapfile -t commits < <(git rev-list --no-merges "$range")
+          if (("${#commits[@]}" == 0)); then
+            echo "No new non-merge commits to inspect."
+            exit 0
+          fi
+          expected_login="juv4uk"
+          expected_email="85576956+juv4uk@users.noreply.github.com"
+          failed=0
+          for sha in "${commits[@]}"; do
+            author_name="$(git show -s --format=%an "$sha")"
+            author_email="$(git show -s --format=%ae "$sha")"
+            committer_name="$(git show -s --format=%cn "$sha")"
+            committer_email="$(git show -s --format=%ce "$sha")"
+            author_login="$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha" --jq '.author.login // empty')"
+            committer_login="$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha" --jq '.committer.login // empty')"
+            if [[ "$author_login" != "$expected_login" || "$author_email" != "$expected_email" ]]; then
+              echo "::error::Commit $sha has non-owner author: account='$author_login', name='$author_name', email='$author_email'"
+              failed=1
+            fi
+            if [[ "$committer_login" != "$expected_login" || "$committer_email" != "$expected_email" ]]; then
+              echo "::error::Commit $sha has non-owner committer: account='$committer_login', name='$committer_name', email='$committer_email'"
+              failed=1
+            fi
+            message="$(git show -s --format=%B "$sha")"
+            if printf '%s\n' "$message" | grep -Eiq '^Co-[Aa]uthored-[Bb]y:.*(claude|junie|copilot|codex|chatgpt|openai|anthropic|wsm[ -]?agent|sens[ -]?agent|gp107-nvidia-re[ -]?agent|wsm-os-lisp[ -]?agent|cursor|gemini|devin|aider|cline|windsurf|codeium|open[ -]?code|roo[ -]?code|sourcegraph|cody|tabnine|amazon[ -]?q|jetbrains[ -]?ai|continue[ .-]?dev|swe[ -]?agent|github-actions\[bot\]|dependabot\[bot\]|renovate\[bot\]|deepseek|qwen|mistral|grok)'; then
+              echo "::error::Commit $sha attributes machine authorship through a Co-authored-by trailer."
+              failed=1
+            fi
+          done
+          if ((failed != 0)); then
+            echo "::error::New commits must belong to GitHub account juv4uk. Machines and software tools are not authors or co-authors."
+            exit 1
+          fi
+          echo "All new commits pass the owner-account authorship policy."
