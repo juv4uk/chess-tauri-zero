@@ -22,8 +22,8 @@
 
 > **Ліцензійна межа:** це форк `kmader/chess-alpha-zero`. Первісна ліцензія
 > успадкованого коду збережена в [`LICENSE.txt`](LICENSE.txt); ВОЛЬНОСТІ у
-> [`LICENSE`](LICENSE) стосуються лише оригінальної, юридично віддільної роботи
-> Володимира. Значна переробка або перейменування не змінюють походження
+> [`LICENSE`](LICENSE) стосуються власної роботи AHAPXICT:
+> порту й доповнень. Значна переробка або перейменування не змінюють походження
 > upstream-коду. Якщо конкретний фрагмент неможливо впевнено відділити від
 > upstream, до нього зберігаються первісні умови до перевірки provenance в
 > історії Git. Vendored `chess.js` має окрему BSD-ліцензію в
@@ -548,6 +548,6 @@ Try to change `TrainerConfig#batch_size` in `MiniConfig`.
 
 **Authorship.** The PyTorch port and the additions in this repository are solely the work of AHAPXICT; inherited code keeps the authorship of [kmader/chess-alpha-zero](https://github.com/kmader/chess-alpha-zero). The author does not permit belittling this contribution to science and technology, or attributing the work to a machine or to another person.
 
-ВОЛЬНОСТІ у кореневому [LICENSE](LICENSE) поширюються лише на оригінальні, юридично віддільні внески Володимира, для яких право автора підтверджене. Це репозиторій-форк: успадкований код і дані зберігають upstream-умови в [LICENSE.txt](LICENSE.txt); vendored `chess.js` — окрему BSD-ліцензію та [notice](app/web/vendor/chess.js.LICENSE). Не трактуй увесь репозиторій як повністю перелицензований.
+ВОЛЬНОСТІ у кореневому [LICENSE](LICENSE) діють для власної роботи AHAPXICT: порту й доповнень. Це репозиторій-форк: успадкований код і дані зберігають upstream-умови в [LICENSE.txt](LICENSE.txt); vendored `chess.js` — окрему BSD-ліцензію та [notice](app/web/vendor/chess.js.LICENSE). Не трактуй увесь репозиторій як повністю перелицензований.
 
 Зміст ВОЛЬНОСТЕЙ — свобода користування, вивчення, зміни й творення нового, взаємність волі, рівність автора/користувача й прагнення залишати більше можливостей та менше залежності. Усе сказано в самому LICENSE. Повна політика: [ВОЛЬНОСТІ та авторство](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md).
