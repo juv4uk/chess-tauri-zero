@@ -68,6 +68,11 @@ jobs:
               failed=1
             fi
             message="$(git show -s --format=%B "$sha")"
+            # Мітки машини: співавтор, посилання на сесію, рекламний рядок.
+            if grep -Eiq '^[[:space:]]*(co-authored-by:.*((claude|anthropic|manus|junie|copilot|codex|chatgpt|openai|gemini|cursor|devin|aider|windsurf|codeium|opencode|open code|deepseek|qwen|mistral|grok)([^[:alpha:]]|$)|[ -]agent[[:space:]]*<)|(claude|codex|chatgpt|gemini|manus|junie)-session:|[^[:alnum:]]*generated[ -](with|by):?[^[:alnum:]]*(claude|anthropic|manus|junie|copilot|codex|chatgpt|openai|gemini|cursor|devin|aider|windsurf|codeium|opencode|open code|deepseek|qwen|mistral|grok)([^[:alnum:]]|$))' <<< "$message"; then
+              echo "::error::Коміт $sha має мітку машини в повідомленні."
+              failed=1
+            fi
             if printf '%s\n' "$message" | grep -Eiq '^Co-[Aa]uthored-[Bb]y:.*(claude|junie|copilot|codex|chatgpt|openai|anthropic|wsm[ -]?agent|sens[ -]?agent|gp107-nvidia-re[ -]?agent|wsm-os-lisp[ -]?agent|cursor|gemini|devin|aider|cline|windsurf|codeium|open[ -]?code|roo[ -]?code|sourcegraph|cody|tabnine|amazon[ -]?q|jetbrains[ -]?ai|continue[ .-]?dev|swe[ -]?agent|github-actions\[bot\]|dependabot\[bot\]|renovate\[bot\]|deepseek|qwen|mistral|grok|(^|[[:space:]])(bot|agent)([[:space:]<]|$))'; then
               echo "::error::Commit $sha attributes machine authorship through a Co-authored-by trailer."
               failed=1
