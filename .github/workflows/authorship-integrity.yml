@@ -68,7 +68,7 @@ jobs:
               failed=1
             fi
             message="$(git show -s --format=%B "$sha")"
-            if printf '%s\n' "$message" | grep -Eiq '^Co-[Aa]uthored-[Bb]y:.*(claude|junie|copilot|codex|chatgpt|openai|anthropic|wsm[ -]?agent|sens[ -]?agent|gp107-nvidia-re[ -]?agent|wsm-os-lisp[ -]?agent|cursor|gemini|devin|aider|cline|windsurf|codeium|open[ -]?code|roo[ -]?code|sourcegraph|cody|tabnine|amazon[ -]?q|jetbrains[ -]?ai|continue[ .-]?dev|swe[ -]?agent|github-actions\[bot\]|dependabot\[bot\]|renovate\[bot\]|deepseek|qwen|mistral|grok)'; then
+            if printf '%s\n' "$message" | grep -Eiq '^Co-[Aa]uthored-[Bb]y:.*(claude|junie|copilot|codex|chatgpt|openai|anthropic|wsm[ -]?agent|sens[ -]?agent|gp107-nvidia-re[ -]?agent|wsm-os-lisp[ -]?agent|cursor|gemini|devin|aider|cline|windsurf|codeium|open[ -]?code|roo[ -]?code|sourcegraph|cody|tabnine|amazon[ -]?q|jetbrains[ -]?ai|continue[ .-]?dev|swe[ -]?agent|github-actions\[bot\]|dependabot\[bot\]|renovate\[bot\]|deepseek|qwen|mistral|grok|(^|[[:space:]])(bot|agent)([[:space:]<]|$))'; then
               echo "::error::Commit $sha attributes machine authorship through a Co-authored-by trailer."
               failed=1
             fi
