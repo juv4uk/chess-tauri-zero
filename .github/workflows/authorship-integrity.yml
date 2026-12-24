@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: LicenseRef-VOLNOSTI
+# Спільна версія для сховищ власника: ecosystem/scripts/spilne/authorship-integrity.yml
 name: Authorship integrity
 
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, reopened, synchronize]
   push:
 
@@ -15,27 +16,48 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Check out pushed or proposed commits
-        uses: actions/checkout@v5
+      # pull_request_target працює з ключем самого сховища, тож сюди береться лише
+      # власний код. Запропоновані коміти приходять далі як дані й не виконуються.
+      - name: Check out trusted code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
 
-      - name: Validate new commit authorship
+      - name: Fetch proposed commits as data, without a checkout
+        if: github.event_name == 'pull_request_target'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --quiet origin "+refs/pull/${PR_NUMBER}/head:refs/remotes/pull/head"
+          git cat-file -e "${PR_HEAD_SHA}^{commit}"
+
+      - name: Validate commit authorship metadata and trailers
         env:
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
+          PR_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || '' }}
           PUSH_BEFORE: ${{ github.event.before || '' }}
           PUSH_AFTER: ${{ github.event.after || '' }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           GH_TOKEN: ${{ github.token }}
+          # 'true': приймати лише коміти власника (злиття через сайт GitHub не рахуються).
+          OWNER_ONLY: 'false'
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+
+          if [[ "$EVENT_NAME" == "pull_request_target" ]]; then
             range="$PR_BASE_SHA..$PR_HEAD_SHA"
-          elif [[ "$PUSH_BEFORE" =~ ^0+$ ]]; then
+          elif [[ "$PUSH_AFTER" =~ ^0+$ ]]; then
+            echo "Branch deletion event; no commit range to inspect."
+            exit 0
+          elif [[ "$PUSH_BEFORE" =~ ^0+$ ]] || ! git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+            # New branch, or a rewritten one whose old tip is no longer available.
             if base="$(git merge-base "origin/$DEFAULT_BRANCH" "$PUSH_AFTER")"; then
               range="$base..$PUSH_AFTER"
             else
@@ -44,42 +66,77 @@ jobs:
           else
             range="$PUSH_BEFORE..$PUSH_AFTER"
           fi
-          mapfile -t commits < <(git rev-list --no-merges "$range")
+
+          commit_list="$(git rev-list "$range")"
+          commits=()
+          if [[ -n "$commit_list" ]]; then
+            mapfile -t commits <<< "$commit_list"
+          fi
           if (("${#commits[@]}" == 0)); then
-            echo "No new non-merge commits to inspect."
+            echo "No new commits to inspect."
             exit 0
           fi
-          expected_login="juv4uk"
-          expected_email="85576956+juv4uk@users.noreply.github.com"
+
           failed=0
+
+          is_machine_identity() {
+            local identity
+            identity="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
+            printf '%s\n' "$identity" | grep -Eiq '(anthropic\.com|claude([ -]sonnet|[ -]opus)?([[:space:]<]|$)|junie|jetbrains\.com|copilot|codex|chatgpt|openai\.com|github-actions\[bot\]|dependabot\[bot\]|renovate\[bot\]|agents@[^[:space:]]*\.invalid|wsm[ -]?agent|sens[ -]?agent|gp107-nvidia-re[ -]?agent|wsm-os-lisp[ -]?agent|cursor|gemini|devin|aider|cline|windsurf|codeium|open[ -]?code|roo[ -]?code|sourcegraph|cody|tabnine|amazon[ -]?q|continue[ .-]?dev|swe[ -]?agent|deepseek|qwen|mistral|grok)'
+          }
+
           for sha in "${commits[@]}"; do
             author_name="$(git show -s --format=%an "$sha")"
             author_email="$(git show -s --format=%ae "$sha")"
             committer_name="$(git show -s --format=%cn "$sha")"
             committer_email="$(git show -s --format=%ce "$sha")"
-            author_login="$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha" --jq '.author.login // empty')"
-            committer_login="$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha" --jq '.committer.login // empty')"
-            if [[ "$author_login" != "$expected_login" || "$author_email" != "$expected_email" ]]; then
-              echo "::error::Commit $sha has non-owner author: account='$author_login', name='$author_name', email='$author_email'"
+
+            metadata_repository="$GITHUB_REPOSITORY"
+            if [[ "$EVENT_NAME" == "pull_request_target" && -n "$PR_HEAD_REPOSITORY" ]]; then
+              metadata_repository="$PR_HEAD_REPOSITORY"
+            fi
+            author_login="$(gh api "repos/$metadata_repository/commits/$sha" --jq '.author.login // empty')"
+            committer_login="$(gh api "repos/$metadata_repository/commits/$sha" --jq '.committer.login // empty')"
+
+            author_identity="$author_name <$author_email> [$author_login]"
+            committer_identity="$committer_name <$committer_email> [$committer_login]"
+
+            if is_machine_identity "$author_identity"; then
+              echo "::error::Commit $sha has a machine identity in Author."
               failed=1
             fi
-            if [[ "$committer_login" != "$expected_login" || "$committer_email" != "$expected_email" ]]; then
-              echo "::error::Commit $sha has non-owner committer: account='$committer_login', name='$committer_name', email='$committer_email'"
+            if is_machine_identity "$committer_identity"; then
+              echo "::error::Commit $sha has a machine identity in Committer."
               failed=1
             fi
+
+            if [[ "$OWNER_ONLY" == true && "$(git show -s --format=%P "$sha" | wc -w)" -lt 2 ]]; then
+              owner_email="85576956+juv4uk@users.noreply.github.com"
+              if [[ "$author_login" != juv4uk || "$author_email" != "$owner_email" ||
+                    "$committer_login" != juv4uk || "$committer_email" != "$owner_email" ]]; then
+                echo "::error::Коміт $sha належить не власникові."
+                failed=1
+              fi
+            fi
+
             message="$(git show -s --format=%B "$sha")"
             # Мітки машини: співавтор, посилання на сесію, рекламний рядок.
             if grep -Eiq '^[[:space:]]*(co-authored-by:.*((claude|anthropic|manus|junie|copilot|codex|chatgpt|openai|gemini|cursor|devin|aider|windsurf|codeium|opencode|open code|deepseek|qwen|mistral|grok)([^[:alpha:]]|$)|[ -]agent[[:space:]]*<)|(claude|codex|chatgpt|gemini|manus|junie)-session:|[^[:alnum:]]*generated[ -](with|by):?[^[:alnum:]]*(claude|anthropic|manus|junie|copilot|codex|chatgpt|openai|gemini|cursor|devin|aider|windsurf|codeium|opencode|open code|deepseek|qwen|mistral|grok)([^[:alnum:]]|$))' <<< "$message"; then
               echo "::error::Коміт $sha має мітку машини в повідомленні."
               failed=1
             fi
-            if printf '%s\n' "$message" | grep -Eiq '^Co-[Aa]uthored-[Bb]y:.*(claude|junie|copilot|codex|chatgpt|openai|anthropic|wsm[ -]?agent|sens[ -]?agent|gp107-nvidia-re[ -]?agent|wsm-os-lisp[ -]?agent|cursor|gemini|devin|aider|cline|windsurf|codeium|open[ -]?code|roo[ -]?code|sourcegraph|cody|tabnine|amazon[ -]?q|jetbrains[ -]?ai|continue[ .-]?dev|swe[ -]?agent|github-actions\[bot\]|dependabot\[bot\]|renovate\[bot\]|deepseek|qwen|mistral|grok|(^|[[:space:]])(bot|agent)([[:space:]<]|$))'; then
-              echo "::error::Commit $sha attributes machine authorship through a Co-authored-by trailer."
-              failed=1
-            fi
+            while IFS= read -r trailer; do
+              [[ "$trailer" =~ ^[Cc]o-[Aa]uthored-[Bb]y: ]] || continue
+              if is_machine_identity "$trailer"; then
+                echo "::error::Commit $sha attributes a machine as co-author."
+                failed=1
+              fi
+            done <<< "$message"
           done
+
           if ((failed != 0)); then
-            echo "::error::New commits must belong to GitHub account juv4uk. Machines and software tools are not authors or co-authors."
+            echo "::error::Machines and software tools cannot be authors or co-authors. Genuine human author records are not rejected merely for being different from the owner."
             exit 1
           fi
-          echo "All new commits pass the owner-account authorship policy."
+
+          echo "No machine authorship attribution found in the inspected commits."
