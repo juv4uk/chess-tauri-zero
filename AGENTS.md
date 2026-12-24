@@ -158,3 +158,11 @@ typedef uintptr_t Value;
 Повна міжрепозиторна політика: [BRANCH-WORKFLOW.md](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/BRANCH-WORKFLOW.md). У разі конфлікту з давнішими загальними правилами про короткі робочі гілки цей пізніший припис власника має пріоритет.
 <!-- OWNER-DEFAULT-BRANCH-FIRST:END -->
 
+
+## Один організм · 24.12.2026
+
+Це сховище — частина спільного цілого власника (AHAPXICT). Перед роботою:
+
+- карта всіх сховищ, реєстр авторських робіт і дошка «хто що робить» — у сховищі координації `ecosystem` (`docs/ORGANIZM.uk.md`, `docs/TVORY.uk.md`, `docs/agent-coordination/zaraz/`);
+- перш ніж писати нове, глянь готове: `bash ../ecosystem/scripts/reuse.sh find слово`;
+- автор робіт лише власник: без міток і підписів машини в комітах, PR, issue та файлах.
