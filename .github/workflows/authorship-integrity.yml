@@ -29,10 +29,15 @@ jobs:
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --no-tags --quiet origin "+refs/pull/${PR_NUMBER}/head:refs/remotes/pull/head"
+          # Приватне сховище без ключа не віддає навіть комітів. Ключ (лише
+          # читання) живе тільки в цій команді й у конфігурацію не пишеться.
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" \
+            fetch --no-tags --quiet origin "+refs/pull/${PR_NUMBER}/head:refs/remotes/pull/head"
           git cat-file -e "${PR_HEAD_SHA}^{commit}"
 
       - name: Validate commit authorship metadata and trailers
@@ -67,7 +72,12 @@ jobs:
             range="$PUSH_BEFORE..$PUSH_AFTER"
           fi
 
-          commit_list="$(git rev-list "$range")"
+          # Поза основною гілкою не судимо коміти, які в ній уже є.
+          known=()
+          if [[ "$EVENT_NAME" == "pull_request_target" || "${GITHUB_REF:-}" != "refs/heads/$DEFAULT_BRANCH" ]]; then
+            known=("^origin/$DEFAULT_BRANCH")
+          fi
+          commit_list="$(git rev-list "$range" "${known[@]}")"
           commits=()
           if [[ -n "$commit_list" ]]; then
             mapfile -t commits <<< "$commit_list"
@@ -82,7 +92,7 @@ jobs:
           is_machine_identity() {
             local identity
             identity="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
-            printf '%s\n' "$identity" | grep -Eiq '(anthropic\.com|claude([ -]sonnet|[ -]opus)?([[:space:]<]|$)|junie|jetbrains\.com|copilot|codex|chatgpt|openai\.com|github-actions\[bot\]|dependabot\[bot\]|renovate\[bot\]|agents@[^[:space:]]*\.invalid|wsm[ -]?agent|sens[ -]?agent|gp107-nvidia-re[ -]?agent|wsm-os-lisp[ -]?agent|cursor|gemini|devin|aider|cline|windsurf|codeium|open[ -]?code|roo[ -]?code|sourcegraph|cody|tabnine|amazon[ -]?q|continue[ .-]?dev|swe[ -]?agent|deepseek|qwen|mistral|grok)'
+            printf '%s\n' "$identity" | grep -Eiq '(anthropic\.com|claude([ -]sonnet|[ -]opus)?([[:space:]<]|$)|junie|jetbrains\.com|copilot|codex|chatgpt|openai\.com|github-actions\[bot\]|dependabot\[bot\]|renovate\[bot\]|@[^[:space:]>]*\.invalid|@volnosti\.local|[ -]agent[[:space:]]*<|wsm[ -]?agent|sens[ -]?agent|gp107-nvidia-re[ -]?agent|wsm-os-lisp[ -]?agent|cursor|gemini|devin|aider|cline|windsurf|codeium|open[ -]?code|roo[ -]?code|sourcegraph|cody|tabnine|amazon[ -]?q|continue[ .-]?dev|swe[ -]?agent|deepseek|qwen|mistral|grok)'
           }
 
           for sha in "${commits[@]}"; do
