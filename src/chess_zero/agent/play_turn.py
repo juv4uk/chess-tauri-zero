@@ -6,7 +6,9 @@ Usage:
     python3 play_turn.py                  # model plays first move (as white)
     python3 play_turn.py e2e4              # apply human move e2e4, model responds
 """
+import os
 import sys
+import tempfile
 import chess
 
 sys.path.insert(0, ".")
@@ -14,7 +16,7 @@ from chess_zero.agent.load_weights import load_torch_model
 from chess_zero.agent.player_chess_torch import TorchChessPlayer, PlayConfig
 from chess_zero.env.chess_env import ChessEnv
 
-STATE_FILE = "/tmp/chess_turn_state.fen"
+STATE_FILE = os.path.join(tempfile.gettempdir(), "chess_turn_state.fen")
 MODEL = None
 SIMULATIONS_PER_MOVE = 200  # much less than the original's 1200, tuned for interactive speed
 
